@@ -28,6 +28,11 @@ struct LineContainer : multiset<Line, less<>> {
 		return x->p >= y->p;
 	}
 	void add(ll k, ll m) {
+		auto it = lower_bound(Line{k, m, 0});
+		if (it != end() && it->k == k) {
+			if (it->m >= m)return;
+			erase(it);
+		}
 		auto z = insert({k, m, 0}), y = z++, x = y;
 		while (isect(y, z)) z = erase(z);
 		if (x != begin() && isect(--x, y)) isect(x, y = erase(y));

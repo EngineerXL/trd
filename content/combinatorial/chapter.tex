@@ -33,9 +33,20 @@
 			$p(n)$ & 1 & 1 & 2 & 3 & 5 & 7 & 11 & 15 & 22 & 30 & 627 & $\mathtt{\sim}$2e5 & $\mathtt{\sim}$2e8 \\
 		\end{tabular}
 		\end{center}
+	\subsection{Pentagonal number theorem}
+		\begin{align*}
+		\prod_{n = 1}^{\infty} (1 - x^n) 
+		&= \sum_{k=-\infty}^{\infty} (-1)^k x^{k(3k-1)/2} \\
+		&= 1 + \sum_{k=1}^{\infty} (-1)^k \left(x^{k(3k+1)/2} + x^{k(3k-1)/2} \right)
+		\end{align*}
 
 	\subsection{Lucas' Theorem}
 		Let $n,m$ be non-negative integers and $p$ a prime. Write $n=n_kp^k+...+n_1p+n_0$ and $m=m_kp^k+...+m_1p+m_0$. Then $\binom{n}{m} \equiv \prod_{i=0}^k\binom{n_i}{m_i} \pmod{p}$.
+
+	\subsection{Kummer's Theorem}
+		$$\nu_p \binom{n}{k} = \#carries\_base\_p(n-k, +, k)$$
+		$$\nu_2 \binom{n}{k} = \sigma_2 (n\oplus k \oplus n-k)$$
+		$$\nu_p \binom{n}{m_{1..k}} = \frac{\Sigma {\sigma_p(m_i)} - \sigma_p(n)}{p - 1}$$
 
 	\subsection{Binomials}
 		\kactlimport{multinomial.h}
@@ -76,11 +87,14 @@
 		$$S(n,k) = S(n-1,k-1) + k S(n-1,k)$$
 		$$S(n,1) = S(n,n) = 1$$
 		$$S(n,k) = \frac{1}{k!}\sum_{j=0}^k (-1)^{k-j}\binom{k}{j}j^n$$
+		How to express powers
+		$$n^k = \sum_{i=0}^k i!\binom{n}{i}S(k,i)$$
 
 	\subsection{Bell numbers}
 		Total number of partitions of $n$ distinct elements. $B(n) =$
 		$1, 1, 2, 5, 15, 52, 203, 877, 4140, 21147, \dots$. For $p$ prime,
 		\[ B(p^m+n)\equiv mB(n)+B(n+1) \pmod{p} \]
+		\[ B(n + 1) = \sum_{k = 0}^{n}\binom{n}{k}B(k) \]
 
 	\subsection{Labeled unrooted trees}
 		\# on $n$ vertices: $n^{n-2}$ \\
@@ -90,6 +104,14 @@
 	\subsection{Catalan numbers}
 		\[ C_n=\frac{1}{n+1}\binom{2n}{n}= \binom{2n}{n}-\binom{2n}{n+1} = \frac{(2n)!}{(n+1)!n!} \]
 		\[ C_0=1,\ C_{n+1} = \frac{2(2n+1)}{n+2}C_n,\ C_{n+1}=\sum C_iC_{n-i} \]
+		\[ C_{n,k}=\frac{(n+k)!(n-k+1)}{(n+1)!n!} \]
+		Number of correct bracket sequences with $n$ open brackets and $k$ groups, \\e.g. ()(()) = 2 groups, ((())) = 1 group
+		\[ C_{n,k}^{*} = \binom{2n - k - 1}{n - 1} - \binom{2n - k - 1}{n - k - 1} \]
+		Using polynomials
+		\[ P = \sum_{k = 1}^{\infty} C_{k-1}x^k\]
+		\[ C_{n,k}^{*} = [x^n]P^k\]
+		Number of correct bracket sequences with $n$ open brackets and $k$ peaks (Narayana numbers)
+		\[ N(n,k) = \frac{1}{n}\binom{n}{k}\binom{n}{k-1}\]
 		${C_n = 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796, 58786, \dots}$
 		\begin{itemize}[noitemsep]
 			\item sub-diagonal monotone paths in an $n\times n$ grid.
